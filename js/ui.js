@@ -368,10 +368,10 @@
       sDock.classList.remove('hidden');
       sTitle.textContent = '📦 대학 보관 진열대';
     } else if (near === 'codex') {
-      prompt.textContent = '[E / 클릭] 📘 249 대학 도감 · 기록 열기';
+      prompt.textContent = '[E / 클릭] 📘 334 대학 도감 · 기록 열기';
       cDock.classList.add('hidden');
       sDock.classList.remove('hidden');
-      sTitle.textContent = '📘 249 대학 도감 · 기록 서재';
+      sTitle.textContent = '📘 334 대학 도감 · 기록 서재';
     } else if (near === 'exit') {
       const unlocked = engine.isNobelDoorUnlocked();
       const vv = engine.getVaultTotalValue();
@@ -459,7 +459,7 @@
       regBadge.style.color = '#7dd3fc';
       regBadge.style.borderColor = '#fde047';
     } else if (isAllMode) {
-      regBadge.textContent = item && item.university ? `📍 ${itemRegion.name} (전국)` : '🇰🇷 전국 통합 (249)';
+      regBadge.textContent = item && item.university ? `📍 ${itemRegion.name} (전국)` : '🇰🇷 전국 통합 (334)';
       regBadge.style.color = '#fbbf24';
       regBadge.style.borderColor = 'rgba(251,191,36,0.5)';
     } else if (itemRegion) {
@@ -1082,7 +1082,7 @@
       closeModal('modal-region-select');
       renderAll();
       if (modeModalOpenedByEnhance) executeEnhance('ALL');
-      else showToast('🇰🇷 번외: 전국 통합 모드로 전환되었습니다! (237개 대학)', 'great', 1600);
+      else showToast('🇰🇷 번외: 전국 통합 모드로 전환되었습니다! (한국 310 + 세계 24)', 'great', 1600);
     });
     $('btn-exit-preview').addEventListener('click', exitPreview);
     $('btn-station-interact').addEventListener('click', () => {
@@ -1110,7 +1110,7 @@
         if (navigator.share) {
           navigator.share({
             title: '엄마의 대학교 강화 3D',
-            text: '한국 실존 237개 대학 + 세계 명문 12개교 강화 3D 로그라이크! 지금 플레이해 보세요.',
+            text: '한국 실존 310개 대학 + 세계 명문 24개교 강화 3D 로그라이크! 지금 플레이해 보세요.',
             url: shareUrl
           }).catch(() => {});
           return;
@@ -1370,7 +1370,7 @@
     const assert = (cond, msg) => { if (!cond) failures.push(msg); };
     try {
       assert(REGIONS.length === 17, `지역 수 != 17: ${REGIONS.length}`);
-      assert(UNIVERSITIES.length === 237, `대학 수 != 237: ${UNIVERSITIES.length}`);
+      assert(UNIVERSITIES.length === 310, `대학 수 != 310: ${UNIVERSITIES.length}`);
 
       // 2,000회 런 랜덤 지역 균등성 + 파손 전 지역 유지 검증
       const counts = {};
@@ -1412,9 +1412,9 @@
       assert(BALANCE.FEVER.DURATION_MS === 5000, `피버 지속시간 != 5000ms: ${BALANCE.FEVER.DURATION_MS}`);
       assert(BALANCE.FORGE.FEVER_COOLDOWN_MS === BALANCE.FORGE.NORMAL_COOLDOWN_MS, `피버 쿨타임이 일반과 다름: ${BALANCE.FORGE.FEVER_COOLDOWN_MS} != ${BALANCE.FORGE.NORMAL_COOLDOWN_MS}`);
 
-      // 237개 전 대학 트레이드마크 유효성 검증
+      // 334개 전 대학(한국 310 + 세계 24) 트레이드마크 유효성 검증
       assert(typeof getUniversityTrademark === 'function', 'getUniversityTrademark 누락');
-      UNIVERSITIES.forEach((u) => {
+      UNIVERSITIES.concat(WORLD_UNIVERSITIES).forEach((u) => {
         const tm = getUniversityTrademark(u);
         assert(tm && tm.icon && tm.label && tm.model, `트레이드마크 누락: ${u.id}`);
       });
@@ -1523,8 +1523,8 @@
       assert(insSaveRes.ok && insSaveRes.outcome === 'keep' && insSaveRes.insuranceSavedBreak === true && insSaveRes.insuranceConsumed === true, '파손 대역 보험 방어 실패');
       assert(ie.state.consumables.insurance === 0 && ie.state.insuranceEnabled === false, '파손 방어 후 보험권 차감/자동 OFF 실패');
 
-      // 세계 명문대 12개교 · 10만 인내심 · 5만 시계 태엽 · 2종 엔딩 검증
-      assert(WORLD_UNIVERSITIES.length === 12, `세계 명문 수 != 12: ${WORLD_UNIVERSITIES.length}`);
+      // 세계 명문대 24개교 · 10만 인내심 · 5만 시계 태엽 · 2종 엔딩 검증
+      assert(WORLD_UNIVERSITIES.length === 24, `세계 명문 수 != 24: ${WORLD_UNIVERSITIES.length}`);
       const we = new GameEngine({ persist: false });
       we.startNewRun(false);
       we.lockRegion('seoul');
@@ -1547,7 +1547,7 @@
       // 시계 태엽 (50,000 코인) 파손 전 100% 원복 검증
       we.state.coins = 100000;
       assert(we.buyConsumable('clockwork').ok && we.state.consumables.clockwork === 1 && we.state.coins === 50000, '시계 태엽 5만 코인 구매 실패');
-      we.state.activeItem = { uid: 'cw_test', regionId: 'WORLD', level: 16, tier: 7, univId: 'world_mit', university: WORLD_UNIVERSITIES[11], promotionLevel: 0, name: '매사추세츠 공과대학교', shortName: 'MIT', baseValue: 620000 };
+      we.state.activeItem = { uid: 'cw_test', regionId: 'WORLD', level: 16, tier: 7, univId: 'world_mit', university: WORLD_UNIVERSITIES.find((x) => x.id === 'world_mit'), promotionLevel: 0, name: '매사추세츠 공과대학교', shortName: 'MIT', baseValue: 620000 };
       we.state.streak = 7;
       we.enhance(() => 0.99, 6000); // 강제 파손
       assert(we.state.activeItem.level === 0 && !!we.state.lastBrokenItem, '시계 태엽 테스트용 파손 실패');
@@ -1555,9 +1555,11 @@
       assert(cwRes.ok && cwRes.restored.univId === 'world_mit' && cwRes.restored.level === 16 && we.state.streak === 7 && we.state.consumables.clockwork === 0, '시계 태엽 100% 복원 실패');
 
       // 진열장 100만 코인 -> 노벨상 진 엔딩 검증
+      const mitU = WORLD_UNIVERSITIES.find((x) => x.id === 'world_mit');
+      const harvardU = WORLD_UNIVERSITIES.find((x) => x.id === 'world_harvard');
       we.state.inventory = [
-        { uid: 'nv1', regionId: 'WORLD', level: 16, tier: 7, univId: 'world_mit', university: WORLD_UNIVERSITIES[11], promotionLevel: 0, name: '매사추세츠 공과대학교', shortName: 'MIT', baseValue: 620000 },
-        { uid: 'nv2', regionId: 'WORLD', level: 15, tier: 7, univId: 'world_harvard', university: WORLD_UNIVERSITIES[10], promotionLevel: 0, name: '하버드 대학교', shortName: '하버드대', baseValue: 440000 }
+        { uid: 'nv1', regionId: 'WORLD', level: 16, tier: 7, univId: 'world_mit', university: mitU, promotionLevel: 0, name: '매사추세츠 공과대학교', shortName: 'MIT', baseValue: 620000 },
+        { uid: 'nv2', regionId: 'WORLD', level: 15, tier: 7, univId: 'world_harvard', university: harvardU, promotionLevel: 0, name: '하버드 대학교', shortName: '하버드대', baseValue: 440000 }
       ];
       assert(we.isNobelDoorUnlocked() === true, '진열장 100만 달성 시 노벨상 문 개방 실패');
       const nRes = we.triggerNobelEnding();
@@ -1615,7 +1617,7 @@
       banner.classList.remove('hidden');
       if (result.passed) {
         banner.classList.remove('fail');
-        banner.textContent = `✅ SELF-TEST PASS (${result.renderer3D}) — 2,000런/${fmt(result.enhancesTested)}강화/17개 지역 균등 고정/237대학/쿨타임 ${result.cooldownMs}ms`;
+        banner.textContent = `✅ SELF-TEST PASS (${result.renderer3D}) — 2,000런/${fmt(result.enhancesTested)}강화/17개 지역 균등 고정/한국 ${result.universityCount}+세계 ${WORLD_UNIVERSITIES.length}대학/쿨타임 ${result.cooldownMs}ms`;
       } else {
         banner.classList.add('fail');
         banner.textContent = `❌ SELF-TEST FAIL (${failures.length}): ${failures.slice(0, 3).join(' | ')}`;

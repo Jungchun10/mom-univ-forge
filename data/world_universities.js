@@ -1,8 +1,8 @@
 /**
- * 서울대학교(+11) 이후 진화하는 세계 최상위 초월 명문 대학교 데이터베이스 (12개 실존 명문 대학)
+ * 서울대학교(+11) 이후 진화하는 세계 최상위 초월 명문 대학교 데이터베이스 (24개 실존 명문 대학)
  *
  * 원칙:
- * 1. 서울대학교보다 세계 주요 대학 평가 순위가 높은 실존 글로벌 최상위 대학 12개교.
+ * 1. 서울대학교보다 세계 주요 대학 평가 순위가 높은 실존 글로벌 최상위 대학 24개교.
  * 2. 서울특별시 및 전국 통합(ALL) 모드에서 +12 ~ +16 단계에 도달하면 진화한다.
  * 3. 타 16개 한국 광역자치단체의 지역 고정 규칙은 절대 침범하지 않는다.
  * 4. baseValue는 게임 밸런스를 위한 가상의 코인 수치이며 실제 대학의 공식 가치가 아니다.
@@ -16,11 +16,11 @@ window.UnivForge.WORLD_REGION_META = {
   shortName: '세계 명문',
   color: '#0ea5e9',
   accent: '#fde047',
-  tagline: '서울대를 넘어 인류 지성의 정점에 선 전 세계 최상위 명문 대학'
+  tagline: '서울대를 넘어 인류 지성의 정점에 선 전 세계 최상위 명문 대학 24개교'
 };
 
 window.UnivForge.WORLD_UNIVERSITIES = [
-  // +12 (아시아·유럽 최상위 3강)
+  // +12 (아시아·오세아니아·유럽·북미 초명문 7개교)
   {
     id: 'world_tokyo',
     regionId: 'WORLD',
@@ -35,6 +35,21 @@ window.UnivForge.WORLD_UNIVERSITIES = [
     secondary: '#fde047',
     motif: 'laurel',
     desc: '아카몬과 은행잎의 상징, 수많은 노벨상 수상자를 배출한 아시아 최고학부.'
+  },
+  {
+    id: 'world_melbourne',
+    regionId: 'WORLD',
+    name: '멜버른 대학교',
+    shortName: '멜버른대',
+    city: '호주 멜버른',
+    type: '세계명문',
+    minLevel: 12,
+    tier: 7,
+    baseValue: 112000,
+    accent: '#003466',
+    secondary: '#7dd3fc',
+    motif: 'shield',
+    desc: '오세아니아 최고 명문이자 바이오·법학·인문학 연구를 이끄는 남반구의 별.'
   },
   {
     id: 'world_nus',
@@ -52,6 +67,36 @@ window.UnivForge.WORLD_UNIVERSITIES = [
     desc: '동남아시아를 넘어 세계 최상위 연구 혁신의 중심으로 우뚝 선 글로벌 명문.'
   },
   {
+    id: 'world_ntu',
+    regionId: 'WORLD',
+    name: '난양공과대학교',
+    shortName: '난양공대(NTU)',
+    city: '싱가포르',
+    type: '세계명문',
+    minLevel: 12,
+    tier: 7,
+    baseValue: 118000,
+    accent: '#b91c1c',
+    secondary: '#38bdf8',
+    motif: 'gear',
+    desc: 'AI·재료공학·스마트캠퍼스로 세계 공학계 최상위권을 질주하는 싱가포르 명문.'
+  },
+  {
+    id: 'world_peking',
+    regionId: 'WORLD',
+    name: '베이징 대학교',
+    shortName: '베이징대',
+    city: '중국 베이징',
+    type: '세계명문',
+    minLevel: 12,
+    tier: 7,
+    baseValue: 122000,
+    accent: '#8c0000',
+    secondary: '#fde68a',
+    motif: 'tower',
+    desc: '미명호와 보야탑의 기상, 동아시아 인문·자연과학의 거대한 산실.'
+  },
+  {
     id: 'world_eth',
     regionId: 'WORLD',
     name: '취리히 연방 공과대학교',
@@ -66,8 +111,38 @@ window.UnivForge.WORLD_UNIVERSITIES = [
     motif: 'gear',
     desc: '아인슈타인을 비롯한 20명 이상의 노벨상 수상자를 낳은 유럽 최고의 이공계 전당.'
   },
+  {
+    id: 'world_toronto',
+    regionId: 'WORLD',
+    name: '토론토 대학교',
+    shortName: '토론토대',
+    city: '캐나다 토론토',
+    type: '세계명문',
+    minLevel: 12,
+    tier: 7,
+    baseValue: 128000,
+    accent: '#002a5c',
+    secondary: '#93c5fd',
+    motif: 'laurel',
+    desc: '딥러닝의 발상지이자 인슐린 발견의 영광을 지닌 캐나다 최고 명문.'
+  },
 
-  // +13 (영미권 과학·학문의 거성)
+  // +13 (영미권·아시아 과학·아이비 거성 6개교)
+  {
+    id: 'world_tsinghua',
+    regionId: 'WORLD',
+    name: '칭화 대학교',
+    shortName: '칭화대',
+    city: '중국 베이징',
+    type: '세계명문',
+    minLevel: 13,
+    tier: 7,
+    baseValue: 172000,
+    accent: '#660874',
+    secondary: '#e9d5ff',
+    motif: 'gear',
+    desc: '아시아 최고 공학·컴퓨터과학 연구 역량을 자랑하는 첨단 기술의 요람.'
+  },
   {
     id: 'world_imperial',
     regionId: 'WORLD',
@@ -82,6 +157,21 @@ window.UnivForge.WORLD_UNIVERSITIES = [
     secondary: '#bae6fd',
     motif: 'tower',
     desc: '과학·공학·의학·경영에 집중해 런던의 혁신을 이끄는 초일류 연구 대학.'
+  },
+  {
+    id: 'world_ucl',
+    regionId: 'WORLD',
+    name: '유니버시티 칼리지 런던',
+    shortName: 'UCL',
+    city: '영국 런던',
+    type: '세계명문',
+    minLevel: 13,
+    tier: 7,
+    baseValue: 180000,
+    accent: '#500778',
+    secondary: '#c4b5fd',
+    motif: 'book',
+    desc: '30명 넘는 노벨상 수상자를 배출한 런던 중심의 세계 최상위 종합 명문.'
   },
   {
     id: 'world_caltech',
@@ -99,6 +189,21 @@ window.UnivForge.WORLD_UNIVERSITIES = [
     desc: '소수정예의 극한, NASA JPL과 함께 우주·물리학의 새 지평을 여는 과학의 성지.'
   },
   {
+    id: 'world_cornell',
+    regionId: 'WORLD',
+    name: '코넬 대학교',
+    shortName: '코넬대',
+    city: '미국 뉴욕',
+    type: '세계명문',
+    minLevel: 13,
+    tier: 7,
+    baseValue: 190000,
+    accent: '#b31b1b',
+    secondary: '#fecaca',
+    motif: 'tower',
+    desc: '공학·호텔경영·수의학·천문학까지 아우르는 아이비리그 최강 종합 명문.'
+  },
+  {
     id: 'world_princeton',
     regionId: 'WORLD',
     name: '프린스턴 대학교',
@@ -114,7 +219,22 @@ window.UnivForge.WORLD_UNIVERSITIES = [
     desc: '순수학문·이론물리·인문학의 정점, 고딕 아치와 호랑이의 기상이 서린 명문.'
   },
 
-  // +14 (역사와 권위의 옥스브리지 & 예일)
+  // +14 (역사와 권위의 옥스브리지 · 아이비 핵심 6개교)
+  {
+    id: 'world_upenn',
+    regionId: 'WORLD',
+    name: '펜실베이니아 대학교',
+    shortName: '펜실베이니아대',
+    city: '미국 필라델피아',
+    type: '세계명문',
+    minLevel: 14,
+    tier: 7,
+    baseValue: 262000,
+    accent: '#011f5b',
+    secondary: '#f87171',
+    motif: 'shield',
+    desc: '세계 최고 경영대학 와튼스쿨과 의학·공학 융합을 이끄는 아이비리그 명문.'
+  },
   {
     id: 'world_yale',
     regionId: 'WORLD',
@@ -129,6 +249,21 @@ window.UnivForge.WORLD_UNIVERSITIES = [
     secondary: '#e2e8f0',
     motif: 'tower',
     desc: '수많은 세계 지도자와 법학·인문학 거장을 배출한 아이비리그의 귀족.'
+  },
+  {
+    id: 'world_chicago',
+    regionId: 'WORLD',
+    name: '시카고 대학교',
+    shortName: '시카고대',
+    city: '미국 일리노이',
+    type: '세계명문',
+    minLevel: 14,
+    tier: 7,
+    baseValue: 272000,
+    accent: '#800000',
+    secondary: '#fde68a',
+    motif: 'star',
+    desc: '시카고 학파 경제학과 100여 명의 노벨상 수상자를 자랑하는 순수 지성의 성채.'
   },
   {
     id: 'world_cambridge',
@@ -146,6 +281,21 @@ window.UnivForge.WORLD_UNIVERSITIES = [
     desc: '뉴턴·다윈·호킹의 숨결이 깃든 800년 역사의 세계 최고 노벨상 산실.'
   },
   {
+    id: 'world_columbia',
+    regionId: 'WORLD',
+    name: '컬럼비아 대학교',
+    shortName: '컬럼비아대',
+    city: '미국 뉴욕',
+    type: '세계명문',
+    minLevel: 14,
+    tier: 7,
+    baseValue: 288000,
+    accent: '#1d4ed8',
+    secondary: '#bae6fd',
+    motif: 'crown',
+    desc: '맨해튼의 심장에서 퓰리처상과 수많은 노벨상 석학을 배출한 아이비리그 거인.'
+  },
+  {
     id: 'world_oxford',
     regionId: 'WORLD',
     name: '옥스퍼드 대학교',
@@ -161,7 +311,22 @@ window.UnivForge.WORLD_UNIVERSITIES = [
     desc: '영어권에서 가장 오랜 역사를 지닌 학문·지성의 불멸의 수도.'
   },
 
-  // +15 (실리콘밸리 & 아이비리그의 정점)
+  // +15 (실리콘밸리 · 의학 · 아이비리그 최정상 4개교)
+  {
+    id: 'world_ucberkeley',
+    regionId: 'WORLD',
+    name: '캘리포니아 대학교 버클리',
+    shortName: 'UC 버클리',
+    city: '미국 캘리포니아',
+    type: '세계명문',
+    minLevel: 15,
+    tier: 7,
+    baseValue: 405000,
+    accent: '#003262',
+    secondary: '#fdb515',
+    motif: 'tower',
+    desc: '주기율표 원소를 직접 발견하고 실리콘밸리 혁신을 이끈 세계 1위 공립 명문.'
+  },
   {
     id: 'world_stanford',
     regionId: 'WORLD',
@@ -176,6 +341,21 @@ window.UnivForge.WORLD_UNIVERSITIES = [
     secondary: '#fde68a',
     motif: 'laurel',
     desc: '실리콘밸리의 심장, 인류 미래 기술과 창업 신화를 만들어가는 세계 최강자.'
+  },
+  {
+    id: 'world_jhu',
+    regionId: 'WORLD',
+    name: '존스 홉킨스 대학교',
+    shortName: '존스홉킨스대',
+    city: '미국 메릴랜드',
+    type: '세계명문',
+    minLevel: 15,
+    tier: 7,
+    baseValue: 425000,
+    accent: '#002d72',
+    secondary: '#7dd3fc',
+    motif: 'laurel',
+    desc: '세계 의학·생명공학·보건학의 절대 권위이자 미국 최초의 연구중심대학.'
   },
   {
     id: 'world_harvard',

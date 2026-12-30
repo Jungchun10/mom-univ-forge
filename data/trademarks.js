@@ -117,17 +117,45 @@ window.UnivForge = window.UnivForge || {};
     jeju_jtu:           { icon: '🌊', label: '탐라 관광 태양', model: 'hallasan' },
     jeju_kopo:          { icon: '🌋', label: '제주 기술 봉우리', model: 'hallasan' },
 
-    // ===== 세계 초월 명문 (글로벌 12개교) =====
+    // ===== 특화 한국 신규 대학 =====
+    seoul_knou:         { icon: '📡', label: '전국 전파 횃불', model: 'torch_book' },
+    gyeonggi_seoularts: { icon: '🎭', label: '남산 예술 프리즘', model: 'palette' },
+    gyeonggi_ck:        { icon: '🎮', label: '웹툰·게임 프리즘', model: 'palette' },
+    gyeonggi_dima:      { icon: '🎬', label: '방송예술 스포트라이트', model: 'palette' },
+    gyeonggi_nonghyup:  { icon: '🌾', label: '황금 벼이삭·협동관', model: 'ginkgo' },
+    incheon_sunykorea:  { icon: '🗽', label: '송도 글로벌 지구본', model: 'globe' },
+    incheon_gmukorea:   { icon: '🌍', label: '메이슨 글로벌 지구본', model: 'globe' },
+    incheon_ghent:      { icon: '🧬', label: '겐트 바이오 DNA', model: 'dna_helix' },
+    incheon_utah:       { icon: '🦅', label: '유타 아시아 독수리', model: 'eagle' },
+    incheon_fitkorea:   { icon: '👗', label: '뉴욕 패션 프리즘', model: 'palette' },
+    daejeon_ust:        { icon: '⚛️', label: '국가연구소 양자코어', model: 'atom_core' },
+    sejong_snu_gs:      { icon: '門', label: '세종 관악 정책 아치', model: 'snu_gate' },
+    chungnam_yonam:     { icon: '🌱', label: '스마트팜 그린 봉우리', model: 'pine_peak' },
+    jeonbuk_baekje:     { icon: '🎵', label: '백제 예술 프리즘', model: 'palette' },
+
+    // ===== 세계 초월 명문 (글로벌 24개교) =====
     world_tokyo:        { icon: '🍂', label: '아카몬 황금 은행잎', model: 'ginkgo' },
+    world_melbourne:    { icon: '🛡️', label: '남십자성 백조 방패', model: 'eagle' },
     world_nus:          { icon: '🦁', label: '멀라이언 글로벌 코어', model: 'lion' },
+    world_ntu:          { icon: '⚛️', label: '난양 스마트 양자코어', model: 'atom_core' },
+    world_peking:       { icon: '🏯', label: '미명호 보야탑 누각', model: 'hanok_gate' },
     world_eth:          { icon: '⚛️', label: '알프스 상대성 코어', model: 'atom_core' },
+    world_toronto:      { icon: '🍁', label: '단풍 딥러닝 코어', model: 'ginkgo' },
+    world_tsinghua:     { icon: '⚙️', label: '청화 첨단 가속기', model: 'accelerator' },
     world_imperial:     { icon: '🏛️', label: '퀸스타워 황실 첨탑', model: 'palace_dome' },
+    world_ucl:          { icon: '🏛️', label: '블룸즈버리 진리 기둥', model: 'palace_dome' },
     world_caltech:      { icon: '🚀', label: '우주 제트추진 로켓', model: 'rocket' },
+    world_cornell:      { icon: '🗼', label: '맥그로 시계탑', model: 'skyline' },
     world_princeton:    { icon: '🐯', label: '아이비 황금 호랑이', model: 'tiger' },
+    world_upenn:        { icon: '🦅', label: '와튼 황금 독수리', model: 'eagle' },
     world_yale:         { icon: '📘', label: '스털링 고딕 진리관', model: 'world_crown' },
+    world_chicago:      { icon: '🔥', label: '불사조 시카고 코어', model: 'accelerator' },
     world_cambridge:    { icon: '👑', label: '캠강 왕관·지구본', model: 'world_crown' },
+    world_columbia:     { icon: '👑', label: '맨해튼 황금 왕관', model: 'world_crown' },
     world_oxford:       { icon: '📖', label: '래드클리프 영원한 서', model: 'world_crown' },
+    world_ucberkeley:   { icon: '🐻', label: '새더타워 골든베어', model: 'world_crown' },
     world_stanford:     { icon: '🌲', label: '실리콘밸리 붉은 삼나무', model: 'world_crown' },
+    world_jhu:          { icon: '🧬', label: '글로벌 메디컬 DNA', model: 'dna_helix' },
     world_harvard:      { icon: '👑', label: '베리타스 황제 왕관', model: 'world_crown' },
     world_mit:          { icon: '🌌', label: '천체 그레이트돔 코어', model: 'world_crown' }
   };
@@ -147,7 +175,8 @@ window.UnivForge = window.UnivForge || {};
     if (/보건|간호|의과|한의|약학|의료|바이오|생명/.test(full)) return { icon: '🧬', label: '생명 DNA 나선', model: 'dna_helix' };
     if (/예술|디자인|음악|영상|공연|뷰티|패션|만화|K-POP/.test(full)) return { icon: '🎨', label: '크리에이티브 프리즘', model: 'palette' };
     if (/불교|원불교|전통|한옥|금강대|위덕대|동양대/.test(full)) return { icon: '🪷', label: '전통 연꽃 문양', model: 'lotus' };
-    if (/외국어|글로벌|국제|세계|언어/.test(full)) return { icon: '🌍', label: '글로벌 지구본', model: 'globe' };
+    if (/방송통신|원격/.test(full)) return { icon: '📡', label: '전국 전파 횃불', model: 'torch_book' };
+    if (/외국어|외국대학|글로벌|국제|세계|언어/.test(full)) return { icon: '🌍', label: '글로벌 지구본', model: 'globe' };
     if (/에너지|전기|이차전지|태양|풍력/.test(full)) return { icon: '⚡', label: '에너지 코어', model: 'energy_core' };
     if (/우주|로켓|철도|자동차|모빌리티/.test(full)) return { icon: '🚀', label: '미래 모빌리티 로켓', model: 'rocket' };
     if (/과학기술|공과|공학|폴리텍|전자|IT|SW|AI|반도체|컴퓨터|로봇/.test(full)) return { icon: '⚛️', label: '첨단 기술 코어', model: 'atom_core' };

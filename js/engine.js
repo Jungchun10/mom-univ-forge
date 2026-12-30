@@ -19,7 +19,7 @@ window.UnivForge = window.UnivForge || {};
     shortName: '전국',
     color: '#d97706',
     accent: '#fbbf24',
-    tagline: '대한민국 17개 광역자치단체 237개 전 대학 통합 도전!'
+    tagline: '대한민국 17개 광역자치단체 310개 대학 + 세계 명문 24개교 통합 도전!'
   };
 
   function cryptoRandom() {
@@ -328,7 +328,7 @@ window.UnivForge = window.UnivForge || {};
       if (mode === 'all') {
         this.state.regionMode = 'all';
         this.state.lockedRegion = 'ALL';
-        this._addLog('region', '🇰🇷 번외 모드 선택: [전국 통합 모드] — 전국 17개 지역 237개 대학교가 모두 등장합니다!');
+        this._addLog('region', '🇰🇷 번외 모드 선택: [전국 통합 모드] — 한국 310개 + 세계 명문 24개(총 334개) 대학교가 등장합니다!');
       } else {
         this.state.regionMode = 'random';
         if (this.state.lockedRegion === 'ALL') this.state.lockedRegion = null;
@@ -349,7 +349,7 @@ window.UnivForge = window.UnivForge || {};
       if (mode === 'all') {
         this.state.regionMode = 'all';
         this.state.lockedRegion = 'ALL';
-        this._addLog('region', '🇰🇷 지역 모드 변경: [전국 통합 모드] — 다음 로고부터 237개 전국 대학이 등장합니다.');
+        this._addLog('region', '🇰🇷 지역 모드 변경: [전국 통합 모드] — 다음 로고부터 한국 310개 + 세계 명문 24개 대학이 등장합니다.');
       } else {
         this.state.regionMode = 'random';
         this.state.lockedRegion = null;

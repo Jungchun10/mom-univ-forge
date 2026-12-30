@@ -94,13 +94,13 @@ def main():
         univs.append(entry)
 
     expected_counts = {
-        'seoul': 34, 'gyeonggi': 30, 'busan': 15, 'daegu': 11,
-        'incheon': 11, 'gwangju': 12, 'daejeon': 13, 'ulsan': 5,
-        'sejong': 8, 'gangwon': 11, 'chungbuk': 14, 'chungnam': 18,
-        'jeonbuk': 11, 'jeonnam': 11, 'gyeongbuk': 15, 'gyeongnam': 13,
-        'jeju': 5,
+        'seoul': 44, 'gyeonggi': 42, 'busan': 20, 'daegu': 14,
+        'incheon': 17, 'gwangju': 15, 'daejeon': 17, 'ulsan': 6,
+        'sejong': 9, 'gangwon': 15, 'chungbuk': 17, 'chungnam': 23,
+        'jeonbuk': 14, 'jeonnam': 14, 'gyeongbuk': 20, 'gyeongnam': 17,
+        'jeju': 6,
     }
-    check(len(univs) == 237, f'대학 총 수 오류: {len(univs)} (기대: 237)')
+    check(len(univs) == 310, f'대학 총 수 오류: {len(univs)} (기대: 310)')
     ids = [u['id'] for u in univs]
     check(len(ids) == len(set(ids)), '중복 대학 ID 존재')
 
@@ -236,7 +236,7 @@ def main():
     check('setInsuranceArmed' in scene_src, 'js/scene3d.js 3D 보험 보호막 메서드 누락')
     world_src = read_text('data/world_universities.js')
     world_ids = re.findall(r"id:\s*'(world_[^']+)'", world_src)
-    check(len(world_ids) == 12, f'세계 명문대 수 오류: {len(world_ids)} (기대: 12)')
+    check(len(world_ids) == 24, f'세계 명문대 수 오류: {len(world_ids)} (기대: 24)')
     check('useClockwork' in eng_src and 'triggerNobelEnding' in eng_src and 'military_career' in eng_src, 'js/engine.js 시계태엽/엔딩 API 누락')
     check('playClockworkFX' in scene_src and 'setNobelDoorUnlocked' in scene_src, 'js/scene3d.js 시계태엽 VFX/노벨상 문 누락')
     check('modal-ending-nobel' in html and 'ending-military-art' in html, 'index.html 엔딩 모달 누락')

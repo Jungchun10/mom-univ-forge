@@ -6,11 +6,11 @@
  *   2) 어머니 납부 카운터 & 황동 호출 종 + 3D 어머니 보스 (mother)
  *   3) 유물 & 보험 자판기 (shop)
  *   4) 대학 보관 진열대 (vault) — 보관한 대학이 실제 3D 미니 트로피 방패로 진열됨!
- *   5) 237 대학 도감 & 기록 서재 (codex)
+ *   5) 334 대학 도감 & 기록 서재 (codex)
  * - WASD / 방향키 이동 + 헤드바빙 + 발소리 + 벽/시설 충돌 판정
  * - 마우스 드래그 360° 시점 회전 + Q/E 회전 + 선택형 Pointer Lock FPS 모드
  * - 카메라 부착 1인칭 3D 대장장이 망치(쿨타임 동기화 타격 & 황금 입시 망치 스킨)
- * - 237개 대학 고유 3D 캠퍼스 랜드마크 조형물, 후면 궤도 링, 윙 장식, 물리 스파크/파편/보호막
+ * - 334개 대학 고유 3D 캠퍼스 랜드마크 조형물, 후면 궤도 링, 윙 장식, 물리 스파크/파편/보호막
  *
  * 주의: 공식 대학 로고를 사칭하지 않는 게임 전용 가상 문장 아이콘입니다.
  */
@@ -2920,7 +2920,7 @@ window.UnivForge = window.UnivForge || {};
       this.codexBook.add(halo);
       grp.add(this.codexBook);
 
-      const sign = createSignSprite('📘 237 대학 도감 · 기록', '[E / 클릭] 서재 열기', '#c084fc');
+      const sign = createSignSprite('📘 334 대학 도감 · 기록', '[E / 클릭] 서재 열기', '#c084fc');
       sign.position.set(0, 3.25, 0);
       grp.add(sign);
 
