@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>엄마의 대학교 강화 3D — 1인칭 대장간 로그라이크</title>
+  <meta name="description" content="군대 휘장에서 시작해 대한민국 237개 실존 대학과 세계 최상위 명문대 12개교로 강화하는 1인칭 3D 대장간 로그라이크">
+  <meta name="theme-color" content="#070a12">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="엄마의 대학교 강화 3D — 1인칭 대장간 로그라이크">
+  <meta property="og:description" content="한국 실존 237개 대학 + 세계 명문 12개교! 어머니의 요구를 돌파하고 진열장 100만 코인으로 노벨상에 도전하세요.">
+  <meta property="og:url" content="https://jungchun10.github.io/mom-univ-forge/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <!-- 풀스크린 1인칭 3D 대장간 워크숍 캔버스 -->
+  <canvas id="forge-3d-canvas" class="forge-3d-canvas" aria-label="1인칭 3D 대장간 워크숍"></canvas>
+
+  <!-- 화면 가장자리 임팩트 비네트 (대성공/진화/파손/피버) -->
+  <div id="screen-vignette" class="screen-vignette" aria-hidden="true"></div>
+
+  <div id="selftest-banner" class="selftest-banner hidden" role="status"></div>
+
+  <!-- 상단 슬림 FPS HUD -->
+  <header class="top-bar">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">🎓</div>
+      <div>
+        <h1 class="brand-title">엄마의 대학교 강화 <span class="badge-3d">FPS 3D</span></h1>
+        <p class="brand-sub">WASD 이동 · 드래그 시점 · 클릭/E 상호작용</p>
+      </div>
+    </div>
+
+    <div class="hud-stats">
+      <div class="hud-pill pill-day">
+        <span class="pill-label">날짜</span>
+        <strong id="hud-day">DAY 1</strong>
+      </div>
+      <div class="hud-pill pill-coins">
+        <span class="pill-label">코인</span>
+        <strong id="hud-coins">800</strong>
+      </div>
+      <button type="button" class="hud-pill pill-region can-switch" id="hud-region-pill" title="새 로고(+0) 시작 때 클릭해 랜덤 지역 도전 / 전국 통합 모드를 자유롭게 바꿀 수 있습니다">
+        <span class="pill-label">지역 모드 <span id="hud-region-switch-hint">⇄</span></span>
+        <strong id="hud-region">🎲 랜덤 대기</strong>
+      </button>
+      <div class="hud-pill pill-demand">
+        <span class="pill-label">어머니 요구</span>
+        <strong id="hud-demand">4,500</strong>
+      </div>
+      <div class="hud-pill pill-patience">
+        <span class="pill-label">인내심</span>
+        <strong id="hud-patience">♥♥♥</strong>
+      </div>
+      <div class="hud-pill pill-logos" title="하루에 최대 3개의 로고를 강화할 수 있습니다 (같은 로고는 파손 전까지 무제한 강화 가능)">
+        <div class="stamina-row">
+          <span class="pill-label">🔨 오늘 로고</span>
+          <strong id="hud-daily-logos">3 / 3</strong>
+        </div>
+        <div class="mini-bar"><div id="hud-daily-logos-bar" class="mini-bar-fill"></div></div>
+      </div>
+    </div>
+
+    <nav class="top-actions" aria-label="게임 메뉴">
+      <button id="btn-pointer-lock" class="nav-btn icon-only" type="button" title="마우스 고정 FPS 모드 전환">🎯</button>
+      <button id="btn-share-game" class="nav-btn icon-only" type="button" title="게임 링크 복사/공유">🔗</button>
+      <button id="btn-open-codex" class="nav-btn" type="button">📘 도감</button>
+      <button id="btn-open-records" class="nav-btn" type="button">🏆 기록</button>
+      <button id="btn-toggle-mute" class="nav-btn icon-only" type="button" title="사운드 켜기/끄기">🔊</button>
+      <button id="btn-new-run" class="nav-btn btn-danger-ghost" type="button">새 게임</button>
+    </nav>
+  </header>
+
+  <!-- 중앙 크로스헤어 + 원형 망치 쿨타임 게이지 + 상호작용 프롬프트 -->
+  <div class="fps-reticle-layer" aria-hidden="true">
+    <div class="reticle-wrap">
+      <svg class="reticle-svg" viewBox="0 0 60 60">
+        <circle cx="30" cy="30" r="24" class="reticle-track"/>
+        <circle cx="30" cy="30" r="24" id="reticle-cooldown-arc" class="reticle-arc"/>
+      </svg>
+      <div class="reticle-dot"></div>
+    </div>
+    <div id="interaction-prompt" class="interaction-prompt">[SPACE / 클릭] 모루 강화</div>
+    <div id="result-toast" class="result-toast hidden" aria-live="polite"></div>
+    <div id="fever-banner" class="fever-banner hidden">
+      <span>🔥 열공 피버! 파손·실패 0%</span>
+      <div class="fever-timer-wrap"><div id="fever-timer-bar" class="fever-timer-bar"></div></div>
+      <strong id="fever-timer-text">5.0s</strong>
+    </div>
+    <div id="preview-banner" class="preview-banner hidden">
+      <span id="preview-banner-text">🔍 3D 도감 감상 중</span>
+      <button id="btn-exit-preview" class="btn btn-preview-exit" type="button">강화대로 복귀</button>
+    </div>
+  </div>
+
+  <!-- 좌하단 실시간 레이더 미니맵 & 빠른 이동 -->
+  <aside class="minimap-widget" aria-label="대장간 미니맵 및 빠른 이동">
+    <canvas id="minimap-canvas" class="minimap-canvas" width="164" height="148"></canvas>
+    <div class="quick-nav">
+      <button type="button" class="qnav-btn" data-tp="anvil">[1] 모루</button>
+      <button type="button" class="qnav-btn" data-tp="mother">[2] 어머니</button>
+      <button type="button" class="qnav-btn" data-tp="shop">[3] 상점</button>
+      <button type="button" class="qnav-btn" data-tp="vault">[4] 보관함</button>
+      <button type="button" class="qnav-btn" data-tp="codex">[5] 도감</button>
+      <button type="button" class="qnav-btn qnav-exit" data-tp="exit">[6] 뒤편 문</button>
+    </div>
+    <div class="control-tip">WASD 이동 · Q/좌우 회전 · E 상호작용</div>
+  </aside>
+
+  <!-- 우하단 미니 로그 & 보유 유물 -->
+  <aside class="feed-widget" aria-label="강화 기록 피드">
+    <div class="feed-header">
+      <span>최근 기록</span>
+      <span id="relic-count" class="count-chip">유물 0/10</span>
+    </div>
+    <ul id="forge-log" class="forge-log"></ul>
+  </aside>
+
+  <!-- 하단 중앙 컨텍스트 액션 독 (모루 근처에서만 확장) -->
+  <section id="context-dock" class="context-dock">
+    <div class="dock-top-row">
+      <div class="dock-badges">
+        <span id="item-tier-badge" class="tier-badge">군대 휘장</span>
+        <span id="item-region-badge" class="region-badge">지역 미배정</span>
+        <span id="item-trademark-badge" class="trademark-badge hidden"></span>
+        <span id="item-promo-badge" class="promo-badge hidden"></span>
+      </div>
+      <div class="dock-title">
+        <strong id="item-name">신병훈련소 이병 휘장</strong>
+        <span class="value-chip"><strong id="item-value">500</strong> 코인</span>
+      </div>
+    </div>
+
+    <div class="dock-sub-row">
+      <span id="next-evolution-hint" class="next-evo-hint">강화 버튼이나 3D 모루를 클릭하면 17개 지역 추첨 룰렛이 돌아갑니다!</span>
+      <div class="dock-streak">
+        <span id="streak-text">열공 0/10</span>
+        <div id="streak-dots" class="streak-dots"></div>
+      </div>
+    </div>
+
+    <!-- 확률 미니 바 -->
+    <div class="dock-prob-row">
+      <div id="prob-stacked-bar" class="prob-stacked-bar"></div>
+      <div id="prob-inline-text" class="prob-inline-text"></div>
+    </div>
+
+    <!-- 강화 CTA (쿨타임 게이지 내장) -->
+    <button id="btn-enhance" class="btn-enhance" type="button">
+      <span id="enhance-cd-fill" class="enhance-cd-fill"></span>
+      <span class="enhance-content">
+        <span class="enhance-icon">🔨</span>
+        <span id="enhance-label" class="enhance-text">강화하기</span>
+        <span class="enhance-hotkey">SPACE</span>
+      </span>
+    </button>
+
+    <div class="secondary-actions">
+      <button id="btn-insurance" class="btn btn-sec" type="button">🛡️ 보험 OFF <span id="ins-count">(0)</span></button>
+      <button id="btn-bank" class="btn btn-sec" type="button">📦 보관 [F]</button>
+      <button id="btn-sell-active" class="btn btn-sec" type="button">💵 환전 [V]</button>
+      <button id="btn-recover" class="btn btn-sec hidden" type="button">🩹 복구 [R]</button>
+      <button id="btn-clockwork" class="btn btn-sec btn-clockwork" type="button">🕰️ 시계 태엽 [T] <span id="clockwork-count">(0)</span></button>
+    </div>
+  </section>
+
+  <!-- 다른 스테이션 근처일 때의 간편 상호작용 바 -->
+  <div id="station-dock" class="station-dock hidden">
+    <strong id="station-dock-title">어머니 납부 카운터</strong>
+    <button id="btn-station-interact" class="btn btn-primary" type="button">[E] 열기</button>
+  </div>
+
+  <footer class="disclaimer-bar">
+    ※ 코인 가치는 밸런스를 위한 <strong>가상 수치</strong>이며 실제 대학의 공식 가치가 아닙니다. 3D 문장은 공식 로고가 아닌 <strong>게임 아이콘</strong>입니다.
+  </footer>
+
+  <!-- 모달: 강화 모드 선택 (기본: 랜덤 지역·파손 시 재추첨 / 번외: 전국 통합) -->
+  <div id="modal-region-select" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="region-select-title">
+    <div class="modal-card modal-wide modal-region-select">
+      <div class="modal-header">
+        <div>
+          <h2 id="region-select-title">🗺️ 강화 모드 선택 — 랜덤 지역 vs 전국 통합</h2>
+          <p class="modal-sub">기본 모드는 <strong>모든 지역이 랜덤</strong>으로 배정되며, 강화 중 <strong>파손되면 다음 타격에서 새로운 지역이 다시 추첨</strong>됩니다!</p>
+        </div>
+        <button class="modal-close" data-close="modal-region-select" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="mode-select-grid">
+          <button id="btn-mode-random" type="button" class="mode-card mode-random">
+            <div class="mode-card-icon">🎲</div>
+            <div class="mode-card-badge">기본 모드 · 파손 시 지역 재추첨</div>
+            <h3>랜덤 지역 도전</h3>
+            <p>첫 타격 시 대한민국 17개 광역자치단체 중 1곳이 무작위로 배정됩니다.<br>로고가 살아 있는 동안 그 지역 대학만 등장하고, <strong>파손되면 다음 강화에서 새 지역이 다시 랜덤 배정</strong>됩니다.</p>
+            <span class="mode-cta">랜덤 지역으로 시작하기 →</span>
+          </button>
+
+          <button id="btn-mode-all" type="button" class="mode-card mode-all">
+            <div class="mode-card-icon">🇰🇷</div>
+            <div class="mode-card-badge">번외 모드 · 17개 지역 합본</div>
+            <h3>전국 통합 모드</h3>
+            <p>전국 17개 광역자치단체를 하나로 합쳐 <strong>237개 전 실존 대학교</strong>가 모두 등장하는 올스타 모드입니다.<br>각 대학교의 실제 지역·시군구와 트레이드마크는 그대로 표시됩니다.</p>
+            <span class="mode-cta">전국 통합으로 시작하기 →</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 모달: 17개 지역 배정 룰렛 -->
+  <div id="modal-roulette" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-roulette-card">
+      <h2>🎲 랜덤 지역 추첨 중...</h2>
+      <p class="modal-sub">17개 광역자치단체 중 이번 로고에 배정될 지역을 뽑고 있습니다.</p>
+      <div class="roulette-wheel">
+        <div id="roulette-name" class="roulette-name">서울특별시</div>
+        <div id="roulette-tagline" class="roulette-tagline">두근두근… 어떤 지역의 대학교가 기다릴까?</div>
+      </div>
+      <div id="roulette-result-area" class="roulette-result-area hidden">
+        <p class="lock-warning">🎲 파손 전까지 이 지역 대학교만 등장하며, 파손되면 다음 강화 시 새로운 지역이 다시 뽑힙니다!</p>
+        <button id="btn-roulette-confirm" class="btn btn-primary" type="button">확인하고 진화 보기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 모달: 어머니 납부 카운터 -->
+  <div id="modal-mother" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-medium">
+      <div class="modal-header">
+        <div>
+          <h2 id="mother-modal-title">👹 어머니 납부 카운터</h2>
+          <p class="modal-sub"><span id="mother-threat">위협도 ★☆☆☆☆</span> · 인내심 <span id="mother-patience">♥♥♥</span></p>
+        </div>
+        <button class="modal-close" data-close="modal-mother" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="mother-modal-hero">
+          <div id="mother-modal-portrait" class="mother-modal-portrait"></div>
+          <div class="speech-bubble" id="mother-speech">전역했으면 슬슬 대학 준비해야지? 오늘 요구 가치부터 확실히 맞춰 와~</div>
+        </div>
+        <div class="demand-box">
+          <div class="demand-line"><span>오늘 최소 요구 가치</span><strong id="demand-target" class="val-gold">4,500 코인</strong></div>
+          <div class="demand-line"><span>제출 선택 합계 가치</span><strong id="demand-selected">0 코인</strong></div>
+          <div class="progress-track"><div id="demand-progress-bar" class="progress-fill"></div></div>
+          <div class="demand-status" id="demand-status">부족: 4,500 코인</div>
+        </div>
+        <h3 class="shop-section-title" style="margin-top:14px;">제출할 대학 선택 (단일/합산 가능)</h3>
+        <div id="mother-submit-list" class="inventory-list"></div>
+        <div class="submit-actions">
+          <button id="btn-submit-mother" class="btn btn-submit" type="button" disabled>🔔 호출 종 울리고 제출하기</button>
+          <button id="btn-end-day" class="btn btn-end-day" type="button">하루 마감 (인내심 -1)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 모달: 대학 보관 진열대 -->
+  <div id="modal-vault" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-medium">
+      <div class="modal-header">
+        <div>
+          <h2>📦 대학 보관 진열대</h2>
+          <p class="modal-sub">보관 슬롯: <strong id="inv-count">0 / 4</strong> · 보관한 대학은 3D 선반 위에도 전시됩니다!</p>
+        </div>
+        <button class="modal-close" data-close="modal-vault" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="vault-nobel-box" class="vault-nobel-box">
+          <div class="demand-line">
+            <span>🏆 노벨상 뒤편 출입문 개방 조건</span>
+            <strong id="vault-total-val" class="val-gold">0 / 1,000,000 코인</strong>
+          </div>
+          <div class="progress-track"><div id="vault-nobel-bar" class="progress-fill"></div></div>
+          <div id="vault-nobel-status" class="demand-status">진열장 총 가치 1,000,000 코인 달성 시 뒤편 문이 열립니다!</div>
+        </div>
+        <div id="vault-list" class="inventory-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 모달: 유물 & 보험 상점 -->
+  <div id="modal-shop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <div>
+          <h2>🎰 유물 &amp; 보험 자판기</h2>
+          <p class="modal-sub">보유 코인: <strong id="shop-coins" class="val-gold">0</strong> 코인</p>
+        </div>
+        <button class="modal-close" data-close="modal-shop" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body">
+        <h3 class="shop-section-title">소모품 &amp; 보험</h3>
+        <div id="shop-consumables" class="shop-grid"></div>
+        <h3 class="shop-section-title">영구 유물 (10종)</h3>
+        <div id="shop-relics" class="shop-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 모달: 237 대학 도감 -->
+  <div id="modal-codex" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <div>
+          <h2>📘 한국 실존 대학교 도감</h2>
+          <p class="modal-sub">전체 수집률: <strong id="codex-total-progress">0 / 237 (0%)</strong> · 지역 100% 완성 시 가치 +15% 보너스!</p>
+        </div>
+        <button class="modal-close" data-close="modal-codex" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="codex-toolbar">
+          <input id="codex-search" class="codex-search" type="search" placeholder="🔎 전체 지역 검색 (예: 서울, KAIST, 사관학교, 부산)">
+        </div>
+        <div id="codex-region-tabs" class="region-tabs"></div>
+        <div id="codex-region-summary" class="codex-region-summary"></div>
+        <div id="codex-grid" class="codex-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 모달: 기록 -->
+  <div id="modal-records" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <div>
+          <h2>🏆 플레이 기록 &amp; 어머니 납부 이력</h2>
+          <p class="modal-sub">최고 기록은 새 게임을 시작해도 보존됩니다.</p>
+        </div>
+        <button class="modal-close" data-close="modal-records" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="records-summary" class="records-summary"></div>
+        <h3 class="shop-section-title">엔딩 수집 현황 (2종)</h3>
+        <div id="records-endings" class="endings-grid"></div>
+        <h3 class="shop-section-title">날짜별 어머니 요구량 및 통과 기록</h3>
+        <div class="history-table-wrap">
+          <table class="history-table">
+            <thead><tr><th>날짜</th><th>요구 가치</th><th>제출 가치</th><th>제출 대학</th><th>결과</th><th>보상 코인</th></tr></thead>
+            <tbody id="records-history-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 모달: 커스텀 확인창 (window.confirm 대체 — 모든 웹뷰에서 100% 작동) -->
+  <div id="modal-confirm" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-confirm-card">
+      <h2 id="confirm-title">확인</h2>
+      <p id="confirm-message" class="modal-sub"></p>
+      <div class="confirm-actions">
+        <button id="btn-confirm-ok" class="btn btn-primary" type="button">확인</button>
+        <button id="btn-confirm-extra" class="btn btn-end-day hidden" type="button">완전 초기화</button>
+        <button id="btn-confirm-cancel" class="btn btn-sec" type="button">취소</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 모달: 배드 엔딩 (직업군인 말뚝 엔딩) -->
+  <div id="modal-gameover" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-medium ending-modal-card ending-military">
+      <div class="ending-badge badge-bad">BAD ENDING · 말뚝 엔딩</div>
+      <h2>🎖️ 군대에 말뚝을 박아 직업군인이 되었습니다…</h2>
+      <div id="ending-military-art" class="ending-art-wrap"></div>
+      <p class="ending-story">
+        어머니의 인내심이 완전히 바닥나고 말았습니다.<br>
+        <strong>“대학 못 갈 거면 그냥 군대 가서 말뚝이나 박아!”</strong><br>
+        호령과 함께 다시 부대 정문을 통과한 당신은 결국 평생의 직업군인으로 남게 되었습니다…
+      </p>
+      <div id="gameover-stats" class="gameover-stats"></div>
+      <div class="gameover-actions">
+        <button id="btn-retry-run" class="btn btn-primary" type="button">🔄 다시 전역하고 재도전</button>
+        <button class="btn btn-sec" data-close="modal-gameover" type="button">기록 둘러보기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 모달: 진 엔딩 (진열장 100만 코인 → 뒤편 문 스톡홀름 노벨상 수상) -->
+  <div id="modal-ending-nobel" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-medium ending-modal-card ending-nobel">
+      <div class="ending-badge badge-true">TRUE ENDING · 노벨상 수상</div>
+      <h2>🏆 스톡홀름에서 노벨상을 받았습니다!</h2>
+      <div id="ending-nobel-art" class="ending-art-wrap"></div>
+      <p class="ending-story">
+        대학 컬렉션 진열장의 가치가 마침내 <strong>1,000,000 코인</strong>을 돌파했습니다!<br>
+        활짝 열린 대장간 뒤편 황금문을 걸어 나간 순간, 눈부신 스톡홀름 콘서트홀이 펼쳐졌습니다.<br>
+        기립박수 속에서 노벨상 금메달을 목에 걸자 어머니가 감격의 눈물을 훔치십니다!
+      </p>
+      <div id="ending-nobel-stats" class="gameover-stats"></div>
+      <h3 class="shop-section-title" style="text-align:left;margin-top:10px;">수상 영예의 진열장 대학 목록</h3>
+      <div id="ending-nobel-vault-list" class="ending-vault-chips"></div>
+      <div class="gameover-actions">
+        <button id="btn-nobel-continue" class="btn btn-submit" type="button">✨ 계속 플레이 (세계 명문 수집)</button>
+        <button id="btn-nobel-new-run" class="btn btn-primary" type="button">🔄 새 게임 시작</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="data/regions.js"></script>
+  <script src="data/universities.js"></script>
+  <script src="data/world_universities.js"></script>
+  <script src="data/trademarks.js"></script>
+  <script src="data/balance.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/emblems.js"></script>
+  <script src="js/scene3d.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
